@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: render-office-converter-api
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        sync: false
+      - key: MAX_FILE_SIZE_MB
+        value: "120"
+      - key: CONVERSION_TIMEOUT_SECONDS
+        value: "240"
+      - key: LIBREOFFICE_BIN
+        value: libreoffice
